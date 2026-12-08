@@ -6,6 +6,18 @@ hands you a residual for each weight, the difference between the
 nudge it gave and the nudge that would have been perfect. Stack
 each weight's error into a list and treat that list as a new target.
 
+## What worked
+
+Increasing the step size 10x. At the normal step size each
+weight moved only about 0.00000007 per pass — too small to
+catch, and the model only got 74% right on fresh questions.
+At 10x the step size each weight moved about 0.00000047 per
+pass, enough to catch, and the model was able to learn:
+100% on the trained questions, 97% on fresh ones. The
+correction itself still did nothing at 10x — all three
+versions landed the same. What worked was the bigger step,
+not the correction.
+
 Plain results, in short:
 
 - The error list shrinks on the one question in front of it, but
